@@ -1,0 +1,46 @@
+# ===========================================================================
+# Project Configuration
+# ===========================================================================
+# Centralised configuration for the Movie Recommendation System.
+# Values here are defaults; environment variables and Streamlit secrets
+# take precedence when running the web application.
+# ===========================================================================
+
+project:
+  name: "Movie Recommendation System"
+  version: "1.0.0"
+
+data:
+  movielens_url: "https://files.grouplens.org/datasets/movielens/ml-32m.zip"
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  models_dir: "data/models"
+
+preprocessing:
+  # Bayesian weighted vote average
+  vote_count_quantile: 0.50
+  # Time-decay weighting over normalized dataset age
+  decay_strength: 1.0
+  # Tag preprocessing
+  rare_tag_threshold: 2
+
+models:
+  # Content-Based (KNN)
+  knn_n_neighbors: 11
+  knn_metric: "cosine"
+  knn_algorithm: "brute"
+
+  # Collaborative Filtering (SVD)
+  svd_n_factors: 100
+  svd_n_epochs: 20
+  svd_lr_all: 0.005
+  svd_reg_all: 0.02
+  svd_test_size: 0.2
+  svd_random_state: 42
+
+  # Hybrid blending
+  hybrid_alpha: 0.6   # weight for CF; (1 - alpha) for content-based
+
+streamlit:
+  default_light_mode: true
+  max_recommendations: 50

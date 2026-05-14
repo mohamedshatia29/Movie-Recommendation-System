@@ -1,0 +1,63 @@
+# ===========================================================================
+# .gitignore — Movie Recommendation System
+# ===========================================================================
+
+# --- Python ---
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Data (too large for Git) ---
+data/raw/
+data/processed/
+data/models/
+data/deploy/
+data/deployment/
+*.pkl
+*.joblib
+*.h5
+*.npz
+*.zip
+*.7z
+
+# --- Environment & Secrets ---
+.env
+.env.*
+.streamlit/secrets.toml
+config/secrets.yaml
+streamlit_app/.streamlit/secrets.toml
+
+# --- IDE ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Virtual Environments ---
+.venv/
+venv/
+env/
+
+# --- Build Artifacts ---
+colab_export/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Misc ---
+*.pptx
+*.pdf
